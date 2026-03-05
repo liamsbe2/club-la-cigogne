@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Cigogne — Gym & Swim</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #e8c84a;
+      --gold-dark: #a88a1e;
+      --navy: #0A1F44;
+      --navy-deep: #060f22;
+      --navy-mid: #112549;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Grain texture */
+    .grain::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(6,15,34,0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212,175,55,0.12);
+      transition: background 0.3s ease;
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+      transform-origin: left;
+    }
+    .nav-link:hover { color: var(--gold); }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 2rem;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 24px rgba(212,175,55,0.3);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      box-shadow: 0 6px 32px rgba(212,175,55,0.5);
+      transform: translateY(-1px);
+    }
+    .btn-gold:active { transform: translateY(0); box-shadow: 0 2px 12px rgba(212,175,55,0.25); }
+    .btn-gold:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 2rem;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(212,175,55,0.1);
+      transform: translateY(-1px);
+    }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .btn-blue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 2rem;
+      background: #1a6eb5;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 2px solid #1a6eb5;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 24px rgba(26,110,181,0.3);
+    }
+    .btn-blue:hover { background: #2180d0; transform: translateY(-1px); }
+    .btn-blue:active { transform: translateY(0); }
+    .btn-blue:focus-visible { outline: 2px solid #1a6eb5; outline-offset: 3px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--navy-deep);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(212,175,55,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(10,31,68,0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(10,31,68,0.6) 0%, transparent 70%),
+        linear-gradient(180deg, #060f22 0%, #0a1f44 50%, #060f22 100%);
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes logoEntrance {
+      0%   { opacity: 0; transform: scale(0.72); filter: drop-shadow(0 0 0px rgba(212,175,55,0)) drop-shadow(0 8px 32px rgba(0,0,0,0)); }
+      60%  { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 60px rgba(212,175,55,0.55)) drop-shadow(0 8px 32px rgba(0,0,0,0.6)); }
+      80%  { transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1);   filter: drop-shadow(0 0 40px rgba(212,175,55,0.25)) drop-shadow(0 8px 32px rgba(0,0,0,0.6)); }
+    }
+    @keyframes logoGlow {
+      0%, 100% { filter: drop-shadow(0 0 40px rgba(212,175,55,0.25)) drop-shadow(0 8px 32px rgba(0,0,0,0.6)); }
+      50%       { filter: drop-shadow(0 0 72px rgba(212,175,55,0.55)) drop-shadow(0 8px 32px rgba(0,0,0,0.6)); }
+    }
+
+    /* Section divider */
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2rem;
+    }
+
+    /* Service card */
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.12);
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(212,175,55,0.15), 0 4px 16px rgba(0,0,0,0.4);
+      border-color: rgba(212,175,55,0.35);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .icon-wrap {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(212,175,55,0.1);
+      border: 1px solid rgba(212,175,55,0.25);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Menu tabs */
+    .menu-tab {
+      padding: 0.625rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: 2px solid rgba(212,175,55,0.3);
+      color: rgba(255,255,255,0.6);
+      background: transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .menu-tab.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+    }
+    .menu-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-category {
+      border-bottom: 1px solid rgba(212,175,55,0.12);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .menu-category:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted rgba(255,255,255,0.06);
+    }
+    .menu-item:last-child { border-bottom: none; }
+
+    .menu-item-name { color: rgba(255,255,255,0.88); font-size: 0.9375rem; }
+    .menu-item-desc { color: rgba(255,255,255,0.45); font-size: 0.75rem; margin-top: 0.1rem; }
+    .menu-item-price { color: var(--gold); font-weight: 600; font-size: 0.9375rem; white-space: nowrap; margin-left: 1rem; }
+
+    /* Gallery */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(212,175,55,0.1);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,15,34,0.7) 0%, transparent 50%);
+    }
+    .gallery-color-layer {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,31,68,0.25);
+      mix-blend-mode: multiply;
+    }
+
+    /* Gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .gallery-wide { grid-column: 1 / 3; }
+    .gallery-h-tall { height: 300px; }
+    .gallery-h-medium { height: 260px; }
+
+    /* CTA section */
+    .cta-section {
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 50%, rgba(212,175,55,0.07) 0%, transparent 70%),
+        linear-gradient(180deg, #060f22 0%, #0a1f44 50%, #060f22 100%);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 1.5rem 1.5rem 2rem;
+      background: rgba(6,15,34,0.95);
+      border-top: 1px solid rgba(212,175,55,0.12);
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* Hamburger */
+    .hamburger { cursor: pointer; padding: 4px; }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      margin: 5px 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Sparkles canvas — never block clicks */
+    #site-sparkles canvas { pointer-events: none !important; }
+
+    /* Gold separator */
+    .gold-sep {
+      display: inline-block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 0.75rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="grain">
+<div id="site-sparkles" style="position:fixed;inset:0;pointer-events:none;z-index:2;"></div>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="navbar">
+  <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:72px;">
+      <!-- Logo -->
+      <a href="#hero" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none;">
+        <img src="brand_assets/logofix.png" alt="La Cigogne" style="height:48px;width:48px;object-fit:contain;border-radius:50%;" />
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:0.02em;line-height:1.2;">La Cigogne</div>
+          <div style="font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.45);line-height:1;">Gym &amp; Swim</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <div style="display:flex;align-items:center;gap:2.5rem;" class="hidden-mobile">
+        <a href="#services" class="nav-link">Gym</a>
+        <a href="#services" class="nav-link">Piscine</a>
+        <a href="#menu" class="nav-link">Restaurant</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn-gold" style="padding:0.5rem 1.25rem;font-size:0.75rem;">Rejoindre</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger show-mobile" id="hamburger" aria-label="Menu" style="background:none;border:none;">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" class="nav-link" onclick="closeMobileMenu()">Gym</a>
+    <a href="#services" class="nav-link" onclick="closeMobileMenu()">Piscine</a>
+    <a href="#menu" class="nav-link" onclick="closeMobileMenu()">Restaurant</a>
+    <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact</a>
+    <a href="#contact" class="btn-gold" style="width:fit-content;">Rejoindre</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+
+
+  <div style="position:relative;z-index:1;text-align:center;padding:0 1.5rem;max-width:720px;margin:0 auto;">
+    <img src="brand_assets/logofix.png" alt="La Cigogne Logo"
+      style="width:min(220px, 55vw);height:min(220px, 55vw);object-fit:contain;margin:0 auto 2.5rem;display:block;
+             animation: logoEntrance 1.1s cubic-bezier(0.34,1.56,0.64,1) both, logoGlow 3.5s ease-in-out 1.1s infinite;" />
+
+    <div style="font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0.9;">
+      Gym &nbsp;·&nbsp; Swim &nbsp;·&nbsp; Saveur
+    </div>
+
+    <h1 style="font-size:clamp(2.5rem, 7vw, 5rem);font-weight:700;color:var(--white);margin:0 0 1.25rem;line-height:1.05;">
+      Votre Club<br /><span style="color:var(--gold);">d'Exception</span>
+    </h1>
+
+    <p style="font-size:1.0625rem;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 2.5rem;line-height:1.75;">
+      Salle de sport de haut niveau, piscine olympique et restaurant gastronomique — tout sous un même toit, à La Cigogne.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+      <a href="#contact" class="btn-gold">Rejoindre maintenant</a>
+      <a href="#services" class="btn-outline">Découvrir</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span style="font-size:0.625rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);">Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M3 9l5 5 5-5" stroke="rgba(212,175,55,0.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+<section id="services" style="padding:6rem 1.5rem;background:linear-gradient(180deg,#060f22 0%,#0a1f44 50%,#060f22 100%);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Nos Services</div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--white);margin:0 0 1rem;">Un univers complet<br /><em style="color:var(--gold);">à votre disposition</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+
+      <!-- Gym -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11M6.5 17.5h11M4 10h2.5M17.5 10H20M4 14h2.5M17.5 14H20M6.5 6.5v11M17.5 6.5v11"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.5rem;color:var(--white);margin:0 0 0.75rem;">Salle de Sport</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.9375rem;margin:0 0 1.5rem;">Équipements dernière génération, coaching personnalisé, et programmes adaptés à tous les niveaux — du débutant au compétiteur.</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem;">
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Musculation &amp; Cardio
+          </li>
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Cours collectifs
+          </li>
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Coaching personnel
+          </li>
+        </ul>
+      </div>
+
+      <!-- Piscine -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 7a2 2 0 100-4 2 2 0 000 4zM12 7l2-4"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.5rem;color:var(--white);margin:0 0 0.75rem;">Piscine</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.9375rem;margin:0 0 1.5rem;">Nagez dans notre piscine aux eaux cristallines — idéale pour la performance, la détente et les cours d'aqua-fitness.</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem;">
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Couloirs de nage
+          </li>
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Aqua-fitness
+          </li>
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Espace détente
+          </li>
+        </ul>
+      </div>
+
+      <!-- Restaurant -->
+      <div class="service-card">
+        <div class="icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2M7 2v20M21 15V2l-3 5-3-5v13a3 3 0 006 0z"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.5rem;color:var(--white);margin:0 0 0.75rem;">Restaurant</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.9375rem;margin:0 0 1.5rem;">Crêpes, plats du monde, tajines, pâtes et bien plus — une cuisine généreuse dans un cadre élégant pour recharger les batteries.</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem;">
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Crêpes &amp; Gaufres
+          </li>
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Plats &amp; Tajines
+          </li>
+          <li style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--gold);">✓</span> Pâtes &amp; Tacos
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ GALLERY ═══════════════════════ -->
+<section id="gallery" style="padding:6rem 1.5rem;background:#060f22;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Notre Espace</div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--white);margin:0 0 1rem;">Découvrez<br /><em style="color:var(--gold);">La Cigogne</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Row 1 -->
+      <div class="gallery-item gallery-wide gallery-h-tall">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=300&fit=crop&q=80" alt="Salle de sport" />
+        <div class="gallery-overlay"></div>
+        <div class="gallery-color-layer"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.5rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-shadow:0 2px 12px rgba(0,0,0,0.8);font-weight:600;">Salle de Sport</span>
+        </div>
+      </div>
+      <div class="gallery-item gallery-h-tall">
+        <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=400&h=300&fit=crop&q=80" alt="Piscine" />
+        <div class="gallery-overlay"></div>
+        <div class="gallery-color-layer"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.5rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-shadow:0 2px 12px rgba(0,0,0,0.8);font-weight:600;">Piscine</span>
+        </div>
+      </div>
+      <!-- Row 2 -->
+      <div class="gallery-item gallery-h-medium">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=260&fit=crop&q=80" alt="Restaurant" />
+        <div class="gallery-overlay"></div>
+        <div class="gallery-color-layer"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.5rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-shadow:0 2px 12px rgba(0,0,0,0.8);font-weight:600;">Restaurant</span>
+        </div>
+      </div>
+      <div class="gallery-item gallery-h-medium">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=260&fit=crop&q=80" alt="Vestiaires" />
+        <div class="gallery-overlay"></div>
+        <div class="gallery-color-layer"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.5rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-shadow:0 2px 12px rgba(0,0,0,0.8);font-weight:600;">Vestiaires</span>
+        </div>
+      </div>
+      <div class="gallery-item gallery-h-medium">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=260&fit=crop&q=80" alt="Espace bien-être" />
+        <div class="gallery-overlay"></div>
+        <div class="gallery-color-layer"></div>
+        <div style="position:absolute;bottom:1.25rem;left:1.5rem;">
+          <span style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-shadow:0 2px 12px rgba(0,0,0,0.8);font-weight:600;">Espace Bien-être</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ MENU ═══════════════════════ -->
+<style>
+  .food-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(212,175,55,0.15), 0 4px 16px rgba(0,0,0,0.4);
+    border-color: rgba(212,175,55,0.35);
+  }
+  .food-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .food-card:hover img { transform: scale(1.06); }
+  .food-card-body {
+    padding: 0.875rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .food-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .food-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9375rem;
+    color: var(--white);
+    line-height: 1.3;
+    flex: 1;
+  }
+  .food-card-price {
+    background: rgba(212,175,55,0.15);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212,175,55,0.3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .food-card-desc {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.375rem;
+    line-height: 1.5;
+  }
+  .menu-cat-header {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .menu-cat-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(212,175,55,0.2);
+  }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .food-card { cursor: pointer; }
+  .food-card-order {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    padding: 0.55rem 0.75rem;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+  .food-card:hover .food-card-order { transform: translateY(0); }
+  .food-card:active { transform: scale(0.98); }
+</style>
+
+<section id="menu" style="padding:6rem 1.5rem;background:linear-gradient(180deg,#060f22 0%,#0a1f44 60%,#060f22 100%);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Notre Cuisine</div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--white);margin:0 0 1rem;">La Carte<br /><em style="color:var(--gold);">du Restaurant</em></h2>
+      <div class="section-divider"></div>
+      <!-- WhatsApp order button -->
+      <a href="https://wa.me/212615243157?text=Bonjour%2C%20je%20voudrais%20passer%20une%20commande%20chez%20La%20Cigogne%20Restaurant%20%F0%9F%8D%BD%EF%B8%8F"
+         target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:0.625rem;margin-top:1.75rem;
+                padding:0.75rem 1.75rem;background:#25D366;color:#fff;font-family:'Inter',sans-serif;
+                font-weight:600;font-size:0.875rem;letter-spacing:0.05em;border-radius:999px;
+                text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.35);
+                transition:transform 0.2s ease,box-shadow 0.2s ease;"
+         onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(37,211,102,0.5)'"
+         onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 20px rgba(37,211,102,0.35)'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Commander via WhatsApp
+      </a>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-bottom:3rem;">
+      <button class="menu-tab active" onclick="switchTab('crepes')">Crêpes &amp; Gaufres</button>
+      <button class="menu-tab" onclick="switchTab('plats')">Salades &amp; Plats</button>
+      <button class="menu-tab" onclick="switchTab('pates')">Pâtes &amp; Tacos</button>
+    </div>
+
+    <!-- ── Panel: Crêpes & Gaufres ── -->
+    <div class="menu-panel active" id="panel-crepes">
+
+      <div class="menu-cat-header">Crêpes Sucrées</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=290&fit=crop&q=80" alt="Nutella" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Nutella</div><div class="food-card-price">23 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1481391319755-487b3657da65?w=400&h=290&fit=crop&q=80" alt="Nutella banane" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Nutella à la banane</div><div class="food-card-price">26 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&h=290&fit=crop&q=80" alt="Miel et noix" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Miel et noix</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=400&h=290&fit=crop&q=80" alt="La cigogne" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">La cigogne</div><div class="food-card-price">30 DH</div></div></div>
+        </div>
+      </div>
+
+      <div class="menu-cat-header">Crêpes Salées</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=400&h=290&fit=crop&q=80" alt="Viande hachée" onerror="this.src='https://placehold.co/400x290/0A1F44/D4AF37?text=🍽️'" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Viande hachée</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400&h=290&fit=crop&q=80" alt="Charcuterie aux fromages" onerror="this.src='https://placehold.co/400x290/0A1F44/D4AF37?text=🍽️'" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Charcuterie aux fromages</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=290&fit=crop&q=80" alt="La cigogne salée" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">La cigogne</div><div class="food-card-price">30 DH</div></div></div>
+        </div>
+      </div>
+
+      <div class="menu-cat-header">Gaufres Sucrées</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=290&fit=crop&q=80" alt="Gaufres Nutella" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Gaufres Nutella</div><div class="food-card-price">23 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=290&fit=crop&q=80" alt="Gaufres Noisette" onerror="this.src='https://placehold.co/400x290/0A1F44/D4AF37?text=🧇'" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Gaufres Noisette</div><div class="food-card-price">26 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&h=290&fit=crop&q=80" alt="Gaufres Miel Amande" onerror="this.src='https://placehold.co/400x290/0A1F44/D4AF37?text=🧇'" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Gaufres Miel Amande</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=290&fit=crop&q=80" alt="Gaufres Caramel" onerror="this.src='https://placehold.co/400x290/0A1F44/D4AF37?text=🧇'" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Gaufres Caramel + Amande</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=400&h=290&fit=crop&q=80" alt="Gaufres Brasilia" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Gaufres Brasilia</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=290&fit=crop&q=80" alt="Gaufre Pistache" onerror="this.src='https://placehold.co/400x290/0A1F44/D4AF37?text=🧇'" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Gaufre Pistache</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Panel: Salades & Plats ── -->
+    <div class="menu-panel" id="panel-plats">
+
+      <div class="menu-cat-header">Salades</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=290&fit=crop&q=80" alt="Salade césar" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Salade césar</div><div class="food-card-price">30 DH</div></div>
+            <div class="food-card-desc">Laitue, tomate cerise, croutons, anchois, fromage, œuf, poulet pané, sauce césar</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1540189549336-e27a2ad5f8dc?w=400&h=290&fit=crop&q=80" alt="Salade niçoise" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Salade niçoise</div><div class="food-card-price">25 DH</div></div>
+            <div class="food-card-desc">Laitue, tomate cerise, betterave, haricot vert, olive noire, thon</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=400&h=290&fit=crop&q=80" alt="Salade chef" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Salade chef</div><div class="food-card-price">50 DH</div></div>
+            <div class="food-card-desc">Œufs pochés, roast beef, avocat, cœur de palmier, parmesan, fruit sec, crevette</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1560717843-55da14dabc16?w=400&h=290&fit=crop&q=80" alt="Salade avocat crevettes" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Salade avocat aux crevettes</div><div class="food-card-price">40 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&h=290&fit=crop&q=80" alt="Salade la cigogne" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Salade la cigogne</div><div class="food-card-price">55 DH</div></div>
+            <div class="food-card-desc">Ananas, crevette, calamar, surimi, orange, sauce maïs ou pomme, noix</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-cat-header">Plats</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1598515214021-3d965fb7c7c0?w=400&h=290&fit=crop&q=80" alt="Emincé poulet" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Emincé de poulet</div><div class="food-card-price">30 DH</div></div>
+            <div class="food-card-desc">Sauce aux champignons</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1544025162-d76538b4fc3b?w=400&h=290&fit=crop&q=80" alt="Emincé bœuf" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Emincé de bœuf</div><div class="food-card-price">40 DH</div></div>
+            <div class="food-card-desc">Sauce aux champignons noirs</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1580554421223-8c0e2a1ba70e?w=400&h=290&fit=crop&q=80" alt="Cordon bleu" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Cordon bleu</div><div class="food-card-price">40 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1544361613-3f9d03e09a68?w=400&h=290&fit=crop&q=80" alt="Souris d'agneau" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Souris d'agneau</div><div class="food-card-price">80 DH</div></div>
+            <div class="food-card-desc">Confite à la purée</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1529694157872-4dd6b1f68b7b?w=400&h=290&fit=crop&q=80" alt="Steak la cigogne" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Steak la cigogne</div><div class="food-card-price">45 DH</div></div>
+            <div class="food-card-desc">Au choix de bœuf ou poulet</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400&h=290&fit=crop&q=80" alt="Boulette" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Boulette de viande hachée</div><div class="food-card-price">45 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=290&fit=crop&q=80" alt="Cuisse de poulet" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Cuisse de poulet</div><div class="food-card-price">40 DH</div></div></div>
+        </div>
+      </div>
+
+      <div class="menu-cat-header">Tajines</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1541518763669-27ffa9b75bc4?w=400&h=290&fit=crop&q=80" alt="Tajine kefta" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Tajine kefta aux oeufs</div><div class="food-card-price">40 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1574797976079-f51d864ef90c?w=400&h=290&fit=crop&q=80" alt="Tajine poulet" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Tajine poulet</div><div class="food-card-price">35 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1535400255456-984e7f0b9abe?w=400&h=290&fit=crop&q=80" alt="Crevettes pil pil" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Crevettes pil pil</div><div class="food-card-price">50 DH</div></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Panel: Pâtes & Tacos ── -->
+    <div class="menu-panel" id="panel-pates">
+
+      <div class="menu-cat-header">Pâtes <span style="font-size:0.65rem;opacity:0.5;letter-spacing:0.08em;font-weight:400;text-transform:none;">— Tagliatelle · Penne · Spaghetti</span></div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1621996346565-ead6ed4f34a3?w=400&h=290&fit=crop&q=80" alt="Carbonara" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Carbonara</div><div class="food-card-price">35 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=400&h=290&fit=crop&q=80" alt="Bolognaise" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Bolognaise</div><div class="food-card-price">40 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=290&fit=crop&q=80" alt="Fruits de mer" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Fruits de mer</div><div class="food-card-price">45 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=290&fit=crop&q=80" alt="Lasagne bolognaise" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Lasagne bolognaise</div><div class="food-card-price">45 DH</div></div></div>
+        </div>
+      </div>
+
+      <div class="menu-cat-header">Pasticcio / Gratin</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1574894709920-11b28290473f?w=400&h=290&fit=crop&q=80" alt="Poulet champignon" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Poulet champignon</div><div class="food-card-price">30 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1606851091851-e8c8c0fca5ba?w=400&h=290&fit=crop&q=80" alt="Charcuterie" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Charcuterie</div><div class="food-card-price">30 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1619895862022-09114b41f16f?w=400&h=290&fit=crop&q=80" alt="Viande hachée" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Viande hachée</div><div class="food-card-price">32 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=290&fit=crop&q=80" alt="Mix" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Mix</div><div class="food-card-price">35 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1611171723746-3b7f6c36db96?w=400&h=290&fit=crop&q=80" alt="Fruits de mer gratin" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Fruits de mer</div><div class="food-card-price">40 DH</div></div></div>
+        </div>
+      </div>
+
+      <div class="menu-cat-header">Tacos</div>
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=290&fit=crop&q=80" alt="Tacos dinde" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Tacos dinde</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=400&h=290&fit=crop&q=80" alt="Tacos viande hachée" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Tacos viande hachée</div><div class="food-card-price">28 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=400&h=290&fit=crop&q=80" alt="Tacos mixte" />
+          <div class="food-card-body"><div class="food-card-top"><div class="food-card-name">Tacos mixte</div><div class="food-card-price">30 DH</div></div></div>
+        </div>
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=290&fit=crop&q=80" alt="Tacos nuggets" />
+          <div class="food-card-body">
+            <div class="food-card-top"><div class="food-card-name">Tacos nuggets</div><div class="food-card-price">25 DH</div></div>
+            <div class="food-card-desc">Les tacos gratinés +4 DH</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ CTA ═══════════════════════ -->
+<section class="cta-section" style="padding:6rem 1.5rem;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;">
+    <div style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Prêt à commencer?</div>
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem);color:var(--white);margin:0 0 1.25rem;">Rejoignez<br /><em style="color:var(--gold);">La Cigogne</em></h2>
+    <div class="section-divider"></div>
+    <p style="font-size:1.0625rem;color:rgba(255,255,255,0.6);margin:1.5rem auto 2.5rem;max-width:500px;line-height:1.75;">
+      Offrez-vous une expérience unique — sport, natation et gastronomie réunis en un seul lieu d'exception.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+      <a href="#contact" class="btn-gold">Rejoindre maintenant</a>
+      <a href="#services" class="btn-blue">Réserver une visite</a>
+      <a href="#menu" class="btn-outline">Voir la carte</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact" style="padding:6rem 1.5rem;background:#060f22;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Nous trouver</div>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--white);margin:0 0 1rem;">Contact<br /><em style="color:var(--gold);">&amp; Localisation</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;">
+
+      <!-- Info -->
+      <div>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="color:var(--gold);font-weight:600;font-size:0.875rem;margin-bottom:0.25rem;">Adresse</div>
+              <div style="color:rgba(255,255,255,0.65);font-size:0.9375rem;line-height:1.6;">Club La Cigogne — Gym &amp; Swim<br />N° 8 Lotissement El Bouhaira<br />Oued Zem</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.38 1.2 2 2 0 012.38 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="color:var(--gold);font-weight:600;font-size:0.875rem;margin-bottom:0.25rem;">Téléphone</div>
+              <div style="color:rgba(255,255,255,0.65);font-size:0.9375rem;">Disponible sur demande</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="color:var(--gold);font-weight:600;font-size:0.875rem;margin-bottom:0.25rem;">Horaires</div>
+              <div style="color:rgba(255,255,255,0.65);font-size:0.9375rem;line-height:1.6;">Lun – Ven : 06h – 22h<br />Sam – Dim : 07h – 21h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div>
+        <form style="display:flex;flex-direction:column;gap:1rem;" onsubmit="return false;">
+          <div>
+            <input type="text" placeholder="Votre nom"
+              style="width:100%;padding:0.875rem 1.125rem;background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:0.5rem;color:var(--white);font-family:'Inter',sans-serif;font-size:0.9375rem;outline:none;transition:border-color 0.2s ease;"
+              onfocus="this.style.borderColor='rgba(212,175,55,0.6)'" onblur="this.style.borderColor='rgba(212,175,55,0.2)'" />
+          </div>
+          <div>
+            <input type="email" placeholder="Votre email"
+              style="width:100%;padding:0.875rem 1.125rem;background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:0.5rem;color:var(--white);font-family:'Inter',sans-serif;font-size:0.9375rem;outline:none;transition:border-color 0.2s ease;"
+              onfocus="this.style.borderColor='rgba(212,175,55,0.6)'" onblur="this.style.borderColor='rgba(212,175,55,0.2)'" />
+          </div>
+          <div>
+            <textarea placeholder="Votre message" rows="4"
+              style="width:100%;padding:0.875rem 1.125rem;background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:0.5rem;color:var(--white);font-family:'Inter',sans-serif;font-size:0.9375rem;outline:none;resize:vertical;transition:border-color 0.2s ease;"
+              onfocus="this.style.borderColor='rgba(212,175,55,0.6)'" onblur="this.style.borderColor='rgba(212,175,55,0.2)'"></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;">Envoyer le message</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer style="background:#030a15;padding:3rem 1.5rem 2rem;border-top:1px solid rgba(212,175,55,0.1);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem;margin-bottom:2rem;">
+      <div style="display:flex;align-items:center;gap:0.875rem;">
+        <img src="brand_assets/logofix.png" alt="La Cigogne" style="height:52px;width:52px;object-fit:contain;border-radius:50%;" />
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.125rem;color:var(--gold);letter-spacing:0.02em;">La Cigogne</div>
+          <div style="font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);">Gym &amp; Swim</div>
+        </div>
+      </div>
+
+      <nav style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="#services" class="nav-link" style="font-size:0.8125rem;">Gym</a>
+        <a href="#services" class="nav-link" style="font-size:0.8125rem;">Piscine</a>
+        <a href="#menu" class="nav-link" style="font-size:0.8125rem;">Restaurant</a>
+        <a href="#contact" class="nav-link" style="font-size:0.8125rem;">Contact</a>
+      </nav>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <p style="font-size:0.8125rem;color:rgba(255,255,255,0.3);margin:0;">
+        &copy; 2025 Club La Cigogne. Tous droits réservés.
+      </p>
+      <p style="font-size:0.8125rem;color:rgba(212,175,55,0.4);margin:0;font-family:'Playfair Display',serif;font-style:italic;">
+        Gym · Swim · Saveur
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════ RESPONSIVE ═══════════════════════ -->
+<style>
+  @media (max-width: 767px) {
+    .hidden-mobile { display: none !important; }
+    .show-mobile { display: block !important; }
+  }
+  @media (min-width: 768px) {
+    .show-mobile { display: none !important; }
+    .hidden-mobile { display: flex !important; }
+  }
+  @media (max-width: 640px) {
+    /* Gallery collapses to single column */
+    .gallery-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .gallery-wide {
+      grid-column: auto !important;
+    }
+    .gallery-h-tall, .gallery-h-medium {
+      height: 200px !important;
+    }
+
+    /* Food grid: 2 columns on small phones */
+    .food-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Show "Commander" button always on touch (no hover) */
+    .food-card-order {
+      transform: translateY(0) !important;
+    }
+
+    /* WhatsApp float button smaller on mobile */
+    #wa-float {
+      width: 52px !important;
+      height: 52px !important;
+      bottom: 1.25rem !important;
+      right: 1.25rem !important;
+    }
+    #wa-float svg { width: 26px; height: 26px; }
+
+    /* Menu tabs wrap better */
+    .menu-tab {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8rem !important;
+    }
+  }
+
+  @media (max-width: 400px) {
+    /* Very small phones: single column food grid */
+    .food-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<!-- ═══════════════════════ WHATSAPP FLOATING BUTTON ═══════════════════════ -->
+<!-- IMPORTANT: Replace 212615243157 with your actual WhatsApp number (no + or spaces) -->
+<a href="https://wa.me/212615243157?text=Bonjour%2C%20je%20voudrais%20passer%20une%20commande%20chez%20La%20Cigogne%20Restaurant%20%F0%9F%8D%BD%EF%B8%8F"
+   target="_blank" rel="noopener" aria-label="Commander via WhatsApp"
+   id="wa-float"
+   style="position:fixed;bottom:2rem;right:2rem;z-index:500;
+          width:60px;height:60px;border-radius:50%;background:#25D366;
+          display:flex;align-items:center;justify-content:center;
+          box-shadow:0 4px 24px rgba(37,211,102,0.45);
+          transition:transform 0.2s ease,box-shadow 0.2s ease;text-decoration:none;">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <!-- Pulse ring -->
+  <span style="position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;
+               animation:waPulse 2s ease-out infinite;pointer-events:none;"></span>
+</a>
+<style>
+  @keyframes waPulse {
+    0%   { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  #wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.65); }
+  #wa-float:active { transform: scale(0.97); }
+  #wa-float:focus-visible { outline: 2px solid #25D366; outline-offset: 3px; }
+</style>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+  // Menu tabs
+  function switchTab(name) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById('panel-' + name).classList.add('active');
+  }
+
+  // Mobile hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobileMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // Food card — click to order via WhatsApp
+  const WA_NUMBER = '212615243157';
+  document.querySelectorAll('.food-card').forEach(card => {
+    const name  = card.querySelector('.food-card-name')?.textContent.trim()  || '';
+    const price = card.querySelector('.food-card-price')?.textContent.trim() || '';
+
+    // Append slide-up order button
+    const orderBtn = document.createElement('div');
+    orderBtn.className = 'food-card-order';
+    orderBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Commander`;
+    card.appendChild(orderBtn);
+
+    card.addEventListener('click', () => {
+      const msg = encodeURIComponent(
+        `Bonjour 👋, je voudrais commander chez La Cigogne Restaurant :\n\n🍽️ *${name}* — ${price}\n\nMerci !`
+      );
+      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+    });
+  });
+
+  // Sparkles — full site overlay
+  (async () => {
+    await tsParticles.load("site-sparkles", {
+      background: { color: { value: "transparent" } },
+      fullScreen: { enable: false },
+      fpsLimit: 60,
+      interactivity: {
+        events: { onClick: { enable: false }, onHover: { enable: false } },
+      },
+      particles: {
+        color: { value: ["#D4AF37", "#e8c84a", "#f5e17a", "#ffffff"] },
+        move: {
+          direction: "none",
+          enable: true,
+          outModes: { default: "out" },
+          random: true,
+          speed: { min: 0.05, max: 0.6 },
+          straight: false,
+        },
+        number: {
+          density: { enable: true, area: 700 },
+          value: 180,
+        },
+        opacity: {
+          value: { min: 0.1, max: 0.6 },
+          animation: {
+            enable: true,
+            speed: 1.5,
+            minimumValue: 0.1,
+            sync: false,
+          },
+        },
+        shape: { type: "circle" },
+        size: {
+          value: { min: 0.5, max: 2.5 },
+        },
+      },
+      detectRetina: true,
+    });
+  })();
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(6,15,34,0.95)';
+    } else {
+      nav.style.background = 'rgba(6,15,34,0.72)';
+    }
+  });
+</script>
+
+</body>
+</html>
